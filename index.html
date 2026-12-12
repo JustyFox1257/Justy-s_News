@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justy's News — Игровые новости и каталог</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html" class="active">Главная</a></li>
+            <li><a href="site2.html">Контакты</a></li>
+            <li><a href="site3.html">Анонсы</a></li>
+            <li id="nav-admin-item" style="display: none;"><a href="admin.html">Админ-панель</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" title="Сменить тему">Светлая тема</button>
+            <button type="button" id="login-btn" class="login-btn">Войти</button>
+            <div id="user-menu" class="user-menu" style="display: none;">
+                <span id="user-display-name" class="user-name">Пользователь</span>
+                <button type="button" id="logout-btn" class="logout-btn-small">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Модальное окно входа / регистрации -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+            <button type="button" class="modal-close" id="modal-close">✕</button>
+            <h2 class="auth-title">Аккаунт</h2>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="login">Вход</button>
+                <button type="button" class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль (мин. 6 символов):</label>
+                    <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="hero-box">
+            <h1>Лента игровых новостей и каталог игр</h1>
+            <p>Актуальные новости индустрии, релизы, жанры, рейтинги и каталог игр в одном месте.</p>
+            <ul class="info-list">
+                <li>Материалы с возрастным рейтингом <strong>18+</strong> скрыты для гостей и открываются только после входа в аккаунт.</li>
+                <li>Авторизованные пользователи могут отправлять запросы на изменение карточек игр напрямую в админ-панель.</li>
+            </ul>
+        </section>
+
+        <!-- Поиск и фильтры -->
+        <section class="filters-section">
+            <h2>Поиск и фильтры каталога</h2>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="search-input">Поиск по названию:</label>
+                    <input type="text" id="search-input" placeholder="Введите название игры...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="genre-filter">Жанр:</label>
+                    <select id="genre-filter">
+                        <option value="">Все жанры</option>
+                        <option value="RPG">RPG</option>
+                        <option value="Action">Action</option>
+                        <option value="Survival Horror">Survival Horror</option>
+                        <option value="Sandbox">Sandbox</option>
+                        <option value="Indie">Indie</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="age-filter">Возрастной рейтинг:</label>
+                    <select id="age-filter">
+                        <option value="">Все доступные</option>
+                        <option value="0+">0+</option>
+                        <option value="6+">6+</option>
+                        <option value="12+">12+</option>
+                        <option value="16+">16+</option>
+                        <option value="18+" class="adult-only-option" style="display: none;">18+</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="rating-filter">Мин. рейтинг (0–10):</label>
+                    <input type="number" id="rating-filter" min="0" max="10" step="0.5" placeholder="0">
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-filter">Сортировка:</label>
+                    <select id="sort-filter">
+                        <option value="default">По умолчанию</option>
+                        <option value="rating-desc">Рейтинг ↓</option>
+                        <option value="rating-asc">Рейтинг ↑</option>
+                        <option value="title-asc">Название А–Я</option>
+                        <option value="title-desc">Название Я–А</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filters-actions">
+                <button type="button" id="reset-filters" class="reset-btn">Сбросить фильтры</button>
+                <span id="results-count" class="results-count">Найдено: 0</span>
+            </div>
+        </section>
+
+        <!-- Карточки игр из Firestore -->
+        <section>
+            <h2>Каталог игр</h2>
+            <div class="card-container" id="games-container">
+                <p id="loading">Загрузка игр...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модалка запроса на изменение карточки игры -->
+    <div class="modal-overlay" id="request-edit-modal">
+        <div class="modal-window">
+            <button type="button" class="modal-close" id="close-request-modal">✕</button>
+            <h2>Предложить изменение карточки</h2>
+            <form id="request-edit-form">
+                <input type="hidden" id="req-game-id">
+                <input type="hidden" id="req-game-title">
+
+                <div class="form-group">
+                    <label for="req-title">Новое название:</label>
+                    <input type="text" id="req-title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="req-genre">Новый жанр:</label>
+                    <input type="text" id="req-genre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="req-rating">Новый рейтинг (0–10):</label>
+                    <input type="number" id="req-rating" min="0" max="10" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="req-age-rating">Возрастной рейтинг:</label>
+                    <select id="req-age-rating" required>
+                        <option value="0+">0+</option>
+                        <option value="6+">6+</option>
+                        <option value="12+">12+</option>
+                        <option value="16+">16+</option>
+                        <option value="18+">18+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="req-comment">Комментарий для администратора:</label>
+                    <textarea id="req-comment" rows="3" placeholder="Почему нужно обновить карточку..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancel-request-btn">Отмена</button>
+                    <button type="submit" class="save-btn">Отправить запрос</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

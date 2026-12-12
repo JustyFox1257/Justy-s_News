@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Justy's News</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="site2.html" class="active">Контакты</a></li>
+            <li><a href="site3.html">Анонсы</a></li>
+            <li id="nav-admin-item" style="display: none;"><a href="admin.html">Админ-панель</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" title="Сменить тему">Светлая тема</button>
+            <button type="button" id="login-btn" class="login-btn">Войти</button>
+            <div id="user-menu" class="user-menu" style="display: none;">
+                <span id="user-display-name" class="user-name">Пользователь</span>
+                <button type="button" id="logout-btn" class="logout-btn-small">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Модальное окно входа / регистрации -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+            <button type="button" class="modal-close" id="modal-close">✕</button>
+            <h2 class="auth-title">Аккаунт</h2>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="login">Вход</button>
+                <button type="button" class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль (мин. 6 символов):</label>
+                    <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="contact-card">
+            <h1>Контакты и обратная связь</h1>
+            <p>Нашли неточность в описании игры, хотите предложить новость или сообщить об ошибке на сайте?</p>
+            <p><strong>Почта поддержки:</strong> pascal.water1257@gmail.com</p>
+            <p>По другим вопросам можно обращаться по почте.</p>
+            <p>Для предложения правок по карточкам игр войдите в свой аккаунт на главной или странице анонсов и отправьте запрос - администратор проверит его в панели управления.</p>
+        </section>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>
